@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junaid's Portfolio</title>
+  <meta name="description" content="Junaid's Portfolio">
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='16' y='24' font-family='serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23eee7d8'%3EJ%3C/text%3E%3C/svg%3E"
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@900&family=Oswald:wght@400;600&display=swap"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SVG filter that gives the red panel and ring their rough, brushstroke edges -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="11"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="26"></feDisplacementMap>
+    </filter>
+  </svg>
+
+  <main class="hub">
+    <div class="panel rough" aria-hidden="true"></div>
+
+    <section class="intro">
+      <div class="avatar">
+        <div class="avatar__ring rough" aria-hidden="true"></div>
+        <div class="avatar__frame">
+          <span class="avatar__initial" aria-hidden="true">J</span>
+        </div>
+      </div>
+      <h1 class="name">Junaid<br><span class="name__accent">Hussain</span></h1>
+    </section>
+
+    <section class="menu" aria-label="Profile">
+      <div class="item" style="--i: 0">
+        <div class="item__inner">
+          <span class="item__label">Occupation</span>
+          <span class="item__value">Software Engineer &amp; Data Analyst</span>
+        </div>
+      </div>
+
+      <div class="item" style="--i: 1">
+        <div class="item__inner">
+          <span class="item__label">Education</span>
+          <span class="item__value">B.S. in Computer Science @ Illinois Institute of Technology</span>
+        </div>
+      </div>
+
+      <div class="item" style="--i: 2">
+        <div class="item__inner">
+          <span class="item__label">Location</span>
+          <span class="item__value">Chicago, IL, USA</span>
+        </div>
+      </div>
+
+      <nav class="links" aria-label="Contact">
+        <a class="item item--link" style="--i: 3" href="https://github.com/junaid-io" target="_blank" rel="noopener">
+          <span class="item__inner item__inner--row">
+            <span class="item__label">GitHub</span>
+            <span class="item__value">junaid-io</span>
+          </span>
+        </a>
+
+        <a class="item item--link" style="--i: 4" href="mailto:junaidhussain2077@gmail.com">
+          <span class="item__inner item__inner--row">
+            <span class="item__label">Email</span>
+            <span class="item__value">junaidhussain2077@gmail.com</span>
+          </span>
+        </a>
+
+        <a class="item item--link" style="--i: 5" href="https://www.linkedin.com/in/junaidhussain2049/" target="_blank" rel="noopener">
+          <span class="item__inner item__inner--row">
+            <span class="item__label">LinkedIn</span>
+            <span class="item__value">junaidhussain2049</span>
+          </span>
+        </a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

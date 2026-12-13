@@ -1,0 +1,372 @@
+:root {
+  --paper: #eee7d8;
+  --ink: #141414;
+  --red: #b3122a;
+  --panel: #8e0e21;
+  --white: #ffffff;
+
+  --glow-1: #ff3d7f;
+  --glow-2: #c84dff;
+  --glow-3: #2ec4c4;
+
+  --font-display: "Anton", Impact, sans-serif;
+  --font-crest: "Cinzel", serif;
+  --font-body: "Oswald", "Arial Narrow", sans-serif;
+
+  --step: 26px;
+  --sweep: 6s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.defs {
+  position: absolute;
+}
+
+.rough {
+  filter: url(#rough);
+}
+
+.hub {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 56px clamp(24px, 5vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 48px;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  right: -8%;
+  top: -10%;
+  width: 62%;
+  height: 130%;
+  background: var(--panel);
+  animation: drift 10s ease-in-out infinite;
+}
+
+.intro {
+  position: relative;
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.menu {
+  position: relative;
+  flex: 1 1 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.avatar__ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 10px solid var(--red);
+  border-right-color: transparent;
+  animation: spin 7s linear infinite;
+}
+
+.avatar__frame {
+  position: absolute;
+  inset: 10px;
+  background: var(--ink);
+  transform: skewX(-10deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar__initial {
+  font-family: var(--font-crest);
+  font-weight: 900;
+  font-size: 52px;
+  color: var(--paper);
+  transform: skewX(10deg);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(72px, 10vw, 128px);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  transform-origin: left center;
+  animation: tilt 5s ease-in-out infinite;
+}
+
+.name__accent {
+  color: var(--red);
+}
+
+.item {
+  display: block;
+  margin-left: calc(var(--i) * var(--step));
+  padding: 8px 24px;
+  border: 3px solid transparent;
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+  transform: skewX(-14deg);
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  animation: highlight calc(var(--sweep) * 3) linear infinite;
+  animation-delay: calc(var(--i) * var(--sweep) / 6);
+}
+
+.item--link {
+  padding: 6px 24px;
+}
+
+.item__inner {
+  display: flex;
+  flex-direction: column;
+  transform: skewX(14deg);
+}
+
+.item__inner--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 4px 14px;
+  min-height: 32px;
+}
+
+.item__label {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.item__value {
+  font-size: 24px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.item--link .item__value {
+  font-size: 20px;
+}
+
+.item:hover,
+.item--link:focus-visible {
+  animation: none;
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.7);
+  transform: skewX(-14deg) translateX(18px);
+}
+
+.item--link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --step: 10px;
+  }
+
+  .hub {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: center;
+    padding: 40px 20px 56px;
+    gap: 40px;
+  }
+
+  .panel {
+    display: none;
+  }
+
+  .intro {
+    flex: none;
+    gap: 24px;
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    margin: 14px 0 0 14px;
+  }
+
+  .avatar__initial {
+    font-size: 42px;
+  }
+
+  .name {
+    font-size: clamp(64px, 20vw, 96px);
+  }
+
+  .menu {
+    flex: none;
+    max-width: 560px;
+    isolation: isolate;
+  }
+
+  .menu::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -50vw;
+    right: -50vw;
+    top: -40px;
+    bottom: -100vh;
+    background: var(--panel);
+    filter: url(#rough);
+    transform: skewY(-6deg);
+    animation: drift-y 10s ease-in-out infinite;
+  }
+
+  .item {
+    padding: 8px 18px;
+  }
+
+  .item--link {
+    padding: 6px 18px;
+  }
+
+  .item__value {
+    font-size: 19px;
+  }
+
+  .item--link .item__value {
+    font-size: 17px;
+  }
+}
+
+@keyframes highlight {
+  0%,
+  5% {
+    border-color: var(--glow-1);
+    box-shadow: 0 0 18px var(--glow-1);
+    transform: skewX(-14deg) translateX(18px);
+  }
+
+  6%,
+  33% {
+    border-color: transparent;
+    box-shadow: 0 0 0 transparent;
+    transform: skewX(-14deg) translateX(0);
+  }
+
+  34%,
+  39% {
+    border-color: var(--glow-2);
+    box-shadow: 0 0 18px var(--glow-2);
+    transform: skewX(-14deg) translateX(18px);
+  }
+
+  40%,
+  66% {
+    border-color: transparent;
+    box-shadow: 0 0 0 transparent;
+    transform: skewX(-14deg) translateX(0);
+  }
+
+  67%,
+  72% {
+    border-color: var(--glow-3);
+    box-shadow: 0 0 18px var(--glow-3);
+    transform: skewX(-14deg) translateX(18px);
+  }
+
+  73%,
+  100% {
+    border-color: transparent;
+    box-shadow: 0 0 0 transparent;
+    transform: skewX(-14deg) translateX(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tilt {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(-5deg) translateY(-6px);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes drift-y {
+  0%,
+  100% {
+    transform: skewY(-6deg) translateY(0);
+  }
+
+  50% {
+    transform: skewY(-6deg) translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  .name {
+    transform: rotate(-7deg);
+  }
+}
