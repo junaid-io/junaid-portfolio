@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&display=swap"
   >
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <main class="hub">
@@ -27,61 +27,128 @@
       </div>
     </div>
 
-    <section class="intro">
-      <div class="avatar">
-        <img class="avatar__ring" src="assets/ring.png?v=3" alt="" width="660" height="660">
-        <div class="avatar__shadow" aria-hidden="true"></div>
-        <div class="avatar__outline" aria-hidden="true"></div>
-        <img class="avatar__photo" src="assets/portrait.jpg?v=3" alt="Portrait of Junaid Hussain" width="480" height="480">
-      </div>
-      <h1 class="name">Junaid<br><span class="name__accent">Hussain</span></h1>
-    </section>
-
-    <section class="menu" aria-label="Profile">
-      <div class="item" style="--i: 0">
-        <div class="item__inner">
-          <span class="item__label">Occupation</span>
-          <span class="item__value">Software Engineer &amp; Data Analyst</span>
+    <div class="stage">
+      <section class="intro">
+        <div class="avatar">
+          <img class="avatar__ring" src="assets/ring.png?v=3" alt="" width="660" height="660">
+          <div class="avatar__shadow" aria-hidden="true"></div>
+          <div class="avatar__outline" aria-hidden="true"></div>
+          <img class="avatar__photo" src="assets/portrait.jpg?v=3" alt="Portrait of Junaid Hussain" width="480" height="480">
         </div>
+        <h1 class="name">Junaid<br><span class="name__accent">Hussain</span></h1>
+      </section>
+
+      <div class="right">
+        <section class="menu" aria-label="Profile">
+          <div class="item" style="--i: 0">
+            <div class="item__inner">
+              <span class="item__label">Occupation</span>
+              <span class="item__value">Software Engineer &amp; Data Analyst</span>
+            </div>
+          </div>
+
+          <div class="item" style="--i: 1">
+            <div class="item__inner">
+              <span class="item__label">Education</span>
+              <span class="item__value">B.S. in Computer Science @ Illinois Institute of Technology</span>
+            </div>
+          </div>
+
+          <div class="item" style="--i: 2">
+            <div class="item__inner">
+              <span class="item__label">Location</span>
+              <span class="item__value">Chicago, IL, USA</span>
+            </div>
+          </div>
+
+          <nav class="links" aria-label="Contact">
+            <a class="item item--link" style="--i: 3" href="https://github.com/junaid-io" target="_blank" rel="noopener">
+              <span class="item__inner item__inner--row">
+                <span class="item__label">GitHub</span>
+                <span class="item__value">junaid-io</span>
+              </span>
+            </a>
+
+            <a class="item item--link" style="--i: 4" href="mailto:junaidhussain2077@gmail.com">
+              <span class="item__inner item__inner--row">
+                <span class="item__label">Email</span>
+                <span class="item__value">junaidhussain2077@gmail.com</span>
+              </span>
+            </a>
+
+            <a class="item item--link" style="--i: 5" href="https://www.linkedin.com/in/junaidhussain2049/" target="_blank" rel="noopener">
+              <span class="item__inner item__inner--row">
+                <span class="item__label">LinkedIn</span>
+                <span class="item__value">junaidhussain2049</span>
+              </span>
+            </a>
+          </nav>
+
+          <button class="item item--link item--button open-projects" type="button" style="--i: 6" aria-controls="projects">
+            <span class="item__inner item__inner--button">
+              <span class="item__action">Projects</span>
+              <span aria-hidden="true">→</span>
+            </span>
+          </button>
+        </section>
+
+        <section class="projects" id="projects" aria-labelledby="projects-title" aria-hidden="true" inert>
+          <h2 class="projects__title" id="projects-title" tabindex="-1">Projects</h2>
+
+          <div class="cards">
+            <article class="card" style="--n: 0">
+              <div class="card__inner">
+                <div class="card__logo">
+                  <img src="assets/projects/healthy-hands.png?v=4" alt="Healthy Hands logo" width="96" height="96">
+                </div>
+                <h3 class="card__title">Healthy Hands</h3>
+                <p class="card__text">Private hand and wrist self-checks that run entirely in the browser.</p>
+                <p class="card__tags">Vue, TypeScript, MediaPipe</p>
+                <div class="card__links">
+                  <a class="chip" href="https://github.com/junaid-io/healthy-hands" target="_blank" rel="noopener">Code ↗</a>
+                  <a class="chip" href="https://junaid-io.github.io/healthy-hands/" target="_blank" rel="noopener">Live demo ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" style="--n: 1">
+              <div class="card__inner">
+                <div class="card__logo">
+                  <img src="assets/projects/lotushat.png?v=4" alt="LotusHat logo" width="112" height="112">
+                </div>
+                <h3 class="card__title">LotusHat</h3>
+                <p class="card__text">Windows security-research toolkit with a C++ engine and a WPF shell.</p>
+                <p class="card__tags">C++, C#, WPF, Windows</p>
+                <div class="card__links">
+                  <a class="chip" href="https://github.com/junaid-io/Lotus-Hat" target="_blank" rel="noopener">Code ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" style="--n: 2">
+              <div class="card__inner">
+                <div class="card__logo">
+                  <img src="assets/projects/spikeline.png?v=4" alt="SpikeLine logo" width="112" height="112">
+                </div>
+                <h3 class="card__title">SpikeLine</h3>
+                <p class="card__text">Data pipeline and analytics for six seasons of Valorant esports data.</p>
+                <p class="card__tags">Python, dbt, DuckDB, Airflow, Kafka, Streamlit</p>
+                <div class="card__links">
+                  <a class="chip" href="https://github.com/junaid-io/SpikeLine" target="_blank" rel="noopener">Code ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button class="item item--link item--button return" type="button" style="--i: 0">
+            <span class="item__inner item__inner--button">
+              <span aria-hidden="true">←</span>
+              <span class="item__action">Return</span>
+            </span>
+          </button>
+        </section>
       </div>
-
-      <div class="item" style="--i: 1">
-        <div class="item__inner">
-          <span class="item__label">Education</span>
-          <span class="item__value">B.S. in Computer Science @ Illinois Institute of Technology</span>
-        </div>
-      </div>
-
-      <div class="item" style="--i: 2">
-        <div class="item__inner">
-          <span class="item__label">Location</span>
-          <span class="item__value">Chicago, IL, USA</span>
-        </div>
-      </div>
-
-      <nav class="links" aria-label="Contact">
-        <a class="item item--link" style="--i: 3" href="https://github.com/junaid-io" target="_blank" rel="noopener">
-          <span class="item__inner item__inner--row">
-            <span class="item__label">GitHub</span>
-            <span class="item__value">junaid-io</span>
-          </span>
-        </a>
-
-        <a class="item item--link" style="--i: 4" href="mailto:junaidhussain2077@gmail.com">
-          <span class="item__inner item__inner--row">
-            <span class="item__label">Email</span>
-            <span class="item__value">junaidhussain2077@gmail.com</span>
-          </span>
-        </a>
-
-        <a class="item item--link" style="--i: 5" href="https://www.linkedin.com/in/junaidhussain2049/" target="_blank" rel="noopener">
-          <span class="item__inner item__inner--row">
-            <span class="item__label">LinkedIn</span>
-            <span class="item__value">junaidhussain2049</span>
-          </span>
-        </a>
-      </nav>
-    </section>
+    </div>
   </main>
 </body>
 </html>
