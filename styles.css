@@ -283,7 +283,7 @@ body {
     right: -50vw;
     top: -60px;
     bottom: -60px;
-    background: url("assets/watercolor.webp") center / contain no-repeat;
+    background: url("assets/watercolor.webp?v=3") center / contain no-repeat;
     animation: drift-y 18s ease-in-out infinite;
   }
 
