@@ -7,7 +7,7 @@
   <meta name="description" content="Junaid's Portfolio">
   <link
     rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='16' y='24' font-family='serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23eee7d8'%3EJ%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2550'/%3E%3Ctext x='16' y='24' font-family='serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23f4f6fb'%3EJ%3C/text%3E%3C/svg%3E"
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,22 +19,20 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- SVG filter that gives the red panel and ring their rough, brushstroke edges -->
-  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="rough">
-      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="11"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" scale="26"></feDisplacementMap>
-    </filter>
-  </svg>
-
   <main class="hub">
-    <div class="panel rough" aria-hidden="true"></div>
+    <div class="ink" aria-hidden="true">
+      <div class="ink__drift">
+        <img class="ink__blot" src="assets/watercolor.webp" alt="" width="1500" height="1052">
+        <img class="ink__blot ink__blot--mirror" src="assets/watercolor.webp" alt="" width="1500" height="1052">
+      </div>
+    </div>
 
     <section class="intro">
       <div class="avatar">
-        <div class="avatar__ring rough" aria-hidden="true"></div>
+        <img class="avatar__ring" src="assets/ring.png" alt="" width="660" height="660">
         <div class="avatar__shadow" aria-hidden="true"></div>
-        <img class="avatar__photo" src="assets/portrait.jpg" alt="Portrait of Junaid Hussain" width="420" height="420">
+        <div class="avatar__outline" aria-hidden="true"></div>
+        <img class="avatar__photo" src="assets/portrait.jpg" alt="Portrait of Junaid Hussain" width="480" height="480">
       </div>
       <h1 class="name">Junaid<br><span class="name__accent">Hussain</span></h1>
     </section>

@@ -1,8 +1,7 @@
 :root {
-  --paper: #eee7d8;
-  --ink: #141414;
-  --red: #b3122a;
-  --panel: #8e0e21;
+  --paper: #f4f6fb;
+  --ink: #1b2550;
+  --accent: #3f78c2;
   --white: #ffffff;
 
   --font-display: "Anton", Impact, sans-serif;
@@ -30,14 +29,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.defs {
-  position: absolute;
-}
-
-.rough {
-  filter: url(#rough);
-}
-
 .hub {
   position: relative;
   min-height: 100vh;
@@ -51,14 +42,36 @@ body {
   overflow: hidden;
 }
 
-.panel {
+.ink {
   position: absolute;
   right: -8%;
-  top: -10%;
-  width: 62%;
-  height: 130%;
-  background: var(--panel);
-  animation: drift 10s ease-in-out infinite;
+  top: 0;
+  bottom: 0;
+  width: 72%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ink__drift {
+  position: relative;
+  width: 100%;
+  animation: drift 18s ease-in-out infinite;
+}
+
+.ink__blot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ink__blot--mirror {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  transform: scale(-1, -1);
+  opacity: 0;
+  animation: morph 13s ease-in-out infinite;
 }
 
 .intro {
@@ -92,14 +105,17 @@ body {
 
 .avatar__ring {
   position: absolute;
-  inset: -16px;
-  border-radius: 50%;
-  border: 11px solid var(--red);
-  border-right-color: transparent;
-  animation: spin 7s linear infinite;
+  left: calc((var(--avatar) + 20px) * -0.37);
+  top: calc((var(--avatar) + 20px) * -0.37);
+  width: calc((var(--avatar) + 20px) * 1.74);
+  height: calc((var(--avatar) + 20px) * 1.74);
+  max-width: none;
+  pointer-events: none;
+  animation: spin 30s linear infinite;
 }
 
 .avatar__shadow,
+.avatar__outline,
 .avatar__photo {
   position: absolute;
   width: var(--avatar);
@@ -110,6 +126,14 @@ body {
 .avatar__shadow {
   left: 18px;
   top: 18px;
+  background: var(--ink);
+}
+
+.avatar__outline {
+  left: 1px;
+  top: 1px;
+  width: calc(var(--avatar) + 6px);
+  height: calc(var(--avatar) + 6px);
   background: var(--ink);
 }
 
@@ -133,7 +157,7 @@ body {
 }
 
 .name__accent {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .item {
@@ -213,7 +237,7 @@ body {
 }
 
 .item--link:focus-visible {
-  outline: 3px solid var(--white);
+  outline: 3px solid var(--ink);
   outline-offset: 10px;
 }
 
@@ -232,7 +256,7 @@ body {
     gap: 40px;
   }
 
-  .panel {
+  .ink {
     display: none;
   }
 
@@ -257,12 +281,10 @@ body {
     z-index: -1;
     left: -50vw;
     right: -50vw;
-    top: -40px;
-    bottom: -100vh;
-    background: var(--panel);
-    filter: url(#rough);
-    transform: skewY(-6deg);
-    animation: drift-y 10s ease-in-out infinite;
+    top: -60px;
+    bottom: -60px;
+    background: url("assets/watercolor.webp") center / contain no-repeat;
+    animation: drift-y 18s ease-in-out infinite;
   }
 
   .item {
@@ -302,22 +324,33 @@ body {
 @keyframes drift {
   0%,
   100% {
-    transform: translateX(0);
+    transform: translate(0, 0) rotate(0) scale(1);
   }
 
   50% {
-    transform: translateX(-40px);
+    transform: translate(-30px, 12px) rotate(-3deg) scale(1.06);
+  }
+}
+
+@keyframes morph {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.75;
   }
 }
 
 @keyframes drift-y {
   0%,
   100% {
-    transform: skewY(-6deg) translateY(0);
+    transform: translateY(0) rotate(0);
   }
 
   50% {
-    transform: skewY(-6deg) translateY(-12px);
+    transform: translateY(-12px) rotate(-2deg);
   }
 }
 
